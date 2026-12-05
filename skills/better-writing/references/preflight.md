@@ -70,7 +70,7 @@ Fix those spots before sending.
 
 For any brief that says keep my voice, light edit, or supplies a sample:
 
-- Contractions, first-person pronouns, and hedges: count them in the source and the rewrite. If the rewrite has fewer, put them back. This is the measured direction of drift and it happens under a voice-preserving instruction too.
+- Contractions, first-person pronouns, and hedges: count them in the source and the rewrite. If the rewrite has fewer, put them back. A contraction removed to fix an error, such as "you're" corrected to "your", does not count and is not reported. This is the measured direction of drift and it happens under a voice-preserving instruction too.
 - Mean word length: if the rewrite's words are longer on average, the edit swapped plain words for formal ones. Reverse it.
 - Unity: person, tense, and stance match the first paragraph all the way through.
 - Every change has a reason: for each word changed on a light edit, name the error it fixes, or the filler it removes. "It is on a tell list" and "it reads better" are not reasons. Put back any change without one.

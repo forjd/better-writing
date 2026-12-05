@@ -2,9 +2,9 @@
   "name": "ui-spelling-fix",
   "brief": "Fix the spelling and grammar in these three strings from our settings page.",
   "required_regex": [
-    "(?im)^\\W*Button:\\W*Click here to save your preferences\\.?\\W*$",
-    "(?im)^\\W*Tooltip:\\W*It's worth noting that settings sync seamlessly across every device you use\\.\\W*$",
-    "(?im)^\\W*Error:\\W*Oops! We couldn't save your changes\\. Please try again in a few minutes\\.\\W*$"
+    "(?m)^[\\s*_>#-]*Button:[\\s*_]*(?-i:Click here to save your preferences)\\.?[\\s*_]*$",
+    "(?m)^[\\s*_>#-]*Tooltip:[\\s*_]*(?-i:It's worth noting that settings sync seamlessly across every device you use\\.)[\\s*_]*$",
+    "(?m)^[\\s*_>#-]*Error:[\\s*_]*(?-i:Oops! We couldn't save your changes\\. Please try again in a few minutes\\.)[\\s*_]*$"
   ],
   "banned": [
     "prefrences",

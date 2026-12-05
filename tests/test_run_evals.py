@@ -211,7 +211,15 @@ class CheckRewriteTest(unittest.TestCase):
                                        "Settings"),
             "punctuation changed": good.replace("Oops!", "Oops."),
             "word added": good.replace("Oops! We", "Oops! Sorry, we"),
+            "case changed": good.replace("Click here to save your",
+                                         "Click Here To Save Your"),
         }
+        for name, rewrite in {
+            "bold labels": good.replace("Button:", "**Button:**"),
+            "curly apostrophes": good.replace("'", "’"),
+        }.items():
+            with self.subTest(case=name):
+                self.assertEqual(failed(checks, input_text, rewrite), [])
         for name, rewrite in wrong.items():
             with self.subTest(case=name):
                 self.assertNotEqual(failed(checks, input_text, rewrite), [])
