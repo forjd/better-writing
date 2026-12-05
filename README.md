@@ -231,7 +231,7 @@ Use my writing sample below as the voice reference, then rewrite the article int
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to change the skill, check the change, and open a pull request. |
 | [SECURITY.md](./SECURITY.md) | How to report a vulnerability privately. |
 
-`SKILL.md` stays concise so agents can load it quickly. The detailed audit material lives in `references/` and is loaded only when needed. The `evals/` directory is repo tooling; agents do not load it.
+Agents load `SKILL.md` on every trigger. It tells them to read `references/ai-writing-patterns.md` and `references/structures-and-phrases.md` before every rewrite, draft, or review, about 9,500 words on top of the 2,600 in `SKILL.md`, and `references/preflight.md` (1,300 words) before delivery. Light edits skip the first two files unless the brief also asks for a de-AI pass or gives a voice sample. The other references are read when a step needs them. The `evals/` directory is repo tooling; agents do not load it.
 
 ## Design principles
 
@@ -280,7 +280,7 @@ See [references/sources.md](./skills/better-writing/references/sources.md) for f
 
 ## Evaluation
 
-Pattern lists are easy to break: one well-meaning edit and the skill starts flagging human writing or missing a new tell. The [evals/](./evals/) directory holds twenty-two fixture texts seeded with known tells and known facts, a dependency-free checker that verifies a rewrite removed the tells *and* kept the facts, and a runner that produces the rewrites with a real model.
+Pattern lists are easy to break: one well-meaning edit and the skill starts flagging human writing or missing a new tell. The [evals/](./evals/) directory holds twenty-three fixture texts seeded with known tells and known facts, a dependency-free checker that verifies a rewrite removed the tells *and* kept the facts, and a runner that produces the rewrites with a real model.
 
 ```bash
 python3 evals/run_skill.py                                          # run every fixture through claude-opus-5, check, then judge for added claims
