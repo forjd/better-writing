@@ -231,7 +231,7 @@ Use my writing sample below as the voice reference, then rewrite the article int
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to change the skill, check the change, and open a pull request. |
 | [SECURITY.md](./SECURITY.md) | How to report a vulnerability privately. |
 
-`SKILL.md` stays concise so agents can load it quickly. The detailed audit material lives in `references/` and is loaded only when needed. The `evals/` directory is repo tooling; agents do not load it.
+Agents load `SKILL.md` on every trigger. It tells them to read `references/ai-writing-patterns.md` and `references/structures-and-phrases.md` before every rewrite, draft, or review, about 9,500 words on top of the 2,500 in `SKILL.md`. Light edits skip those two files. The other references are read when a step needs them. The `evals/` directory is repo tooling; agents do not load it.
 
 ## Design principles
 

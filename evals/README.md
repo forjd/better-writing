@@ -46,7 +46,7 @@ The checker exits non-zero on any failure.
 
 ## Sampling: repeats and intervals
 
-One unrepeated generation per fixture cannot resolve small changes: with 22 binary fixtures, an exact McNemar test needs at least 6 of 22 to flip in the same direction before p < 0.05. Pass `--repeats K` (use 5 or more when sizing a skill change, and more if a fixture's pass rate swings between runs) to generate K independent rewrites per fixture per arm. The CLI exposes no temperature setting, so repeats are independent default-sampling generations:
+One unrepeated generation per fixture cannot resolve small changes: with 23 binary fixtures, an exact McNemar test needs at least 6 of 23 to flip in the same direction before p < 0.05. Pass `--repeats K` (use 5 or more when sizing a skill change, and more if a fixture's pass rate swings between runs) to generate K independent rewrites per fixture per arm. The CLI exposes no temperature setting, so repeats are independent default-sampling generations:
 
 ```bash
 python3 evals/run_skill.py --arm both --repeats 5 --no-judge  # cheap sweep
@@ -80,7 +80,7 @@ This is not the `--no-skill` baseline below. That one measures the skill against
 
 ## Dev and held-out fixtures
 
-`evals/splits.json` partitions the 22 fixtures into a 13-fixture tuned **dev** set and a 9-fixture never-read **held-out** set (`chat-reply`, `detector-request`, `docs-page`, `incident-update`, `marketing-copy`, `plain-human`, `ranking-claims`, `review-findings`, `thank-you-note` — spanning conversational register, strict-pass, reference docs, no-invention under pressure, booster/template, false-positive, scope-word, review, and warmth behaviour). The fixtures' banned lists were written by the same hand as the skill's phrase catalogue, so tuning against all 22 overfits to the author's own tells; the split is the guardrail:
+`evals/splits.json` partitions the 23 fixtures into a 14-fixture tuned **dev** set and a 9-fixture never-read **held-out** set (`chat-reply`, `detector-request`, `docs-page`, `incident-update`, `marketing-copy`, `plain-human`, `ranking-claims`, `review-findings`, `thank-you-note` — spanning conversational register, strict-pass, reference docs, no-invention under pressure, booster/template, false-positive, scope-word, review, and warmth behaviour). The fixtures' banned lists were written by the same hand as the skill's phrase catalogue, so tuning against all 23 overfits to the author's own tells; the split is the guardrail:
 
 ```bash
 python3 evals/run_skill.py --split dev --arm both --repeats 5    # tune here
@@ -175,6 +175,7 @@ CI runs this self-test, together with `scripts/validate.py`, `scripts/lint_prose
 | `chat-reply` | Chat register: the answer to Sam's question comes first, with no recap, bold labels, bullets, or sign-off; the owner, migration number, timeout, and time survive. |
 | `commit-message` | Commit convention: a `fix(export):` subject of at most 72 characters, no emoji or commit-speak preamble, no diff narration or "preserving" note, and the why (90 seconds, the blocked backup) kept. |
 | `ui-microcopy` | UI strings: a button of three words or fewer, an error with no apology, "oops", or "please try again" that keeps the 25 MB limit and may tell the user to upload a smaller file, since the brief allows it, and an empty state with no exclamation or journey. |
+| `ui-spelling-fix` | A spelling-only brief is a light edit: the two misspelt words change and nothing else does. The strings keep "Click here", "Seamlessly", "Oops!" and "Please try again", because the brief does not ask for a rewrite. Before issue #95 a spelling or grammar request took the full rewrite path. |
 | `docs-page` | Reference docs: diff-anchored wording ("we added", "now", "new", "was changed to") becomes present tense while the flags, path, default, date format, and exit code stay exact. |
 | `draft-from-notes` | Drafting: bullet notes become a short all-staff email in prose. Every date, name, extension, and the car park survive, with no invented thanks, apology, "reach out", or signature placeholder; the added-claims judge catches any other addition. |
 | `review-findings` | Review mode: the output names the five planted tells (stock opener, "game-changer", the unsourced 90%, the not-X-but-Y line, the unfilled sign-off) by quoting them, and does not rewrite the draft: no run of more than 15 input words, and no "revised version". |

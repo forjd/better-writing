@@ -2,6 +2,13 @@
 
 The pattern lists in `references/` are a living catalogue, not a fixed rulebook. AI writing tells drift as models change, so additions, changes, and retirements are dated here. When a tell fades from current model output, mark it as legacy in the reference rather than deleting it, so the skill still catches older drafts.
 
+## 2026-12-05, spelling and grammar fixes are light edits
+
+- `SKILL.md`: a brief that asks only to fix spelling, grammar, or typos switches to light-edit mode, and the edit fixes only that kind of error. Before this, "Fix the grammar in this button label" took the full rewrite path, which could reword the label (issue #95).
+- `SKILL.md`: light-edit mode skips `ai-writing-patterns.md` and `structures-and-phrases.md`, since a tell is not a reason to change the text there. It still scans for the near-conclusive artefacts that `SKILL.md` lists. Every other rewrite, draft, or review still reads both files (issue #73).
+- `README.md` and `CONTRIBUTING.md` say which references every use loads. They used to say the references load only when needed, which stopped being true in #66 (issue #73).
+- `evals/fixtures/ui-spelling-fix`: a dev fixture. A spelling-only brief for three UI strings must fix the two misspelt words and keep the rest, tells included (issue #95).
+
 ## 2026-11-24, short UI strings in the description
 
 - `SKILL.md`: the `description` names short UI strings, such as a label, button, or tooltip with a spelling, grammar, or wording problem, and says the skill is not for condensing a text into a summary or translating it into another language. On `claude-opus-5` with three repeats, the trigger eval went from 47/54 should-trigger and 6/69 should-not runs to 54/54 and 0/69. The before counts combine the baseline run with a separate run of the four new prompts on the old description. The clear changes were `button-label-grammar` (0/3 to 3/3), `menu-item-typo` (0/3 to 3/3), `summarise-article-bullets` (3/3 to 0/3) and `tldr-article` (2/3 to 0/3). The numbers are in-sample, because the wording was written against these prompts (#94).
