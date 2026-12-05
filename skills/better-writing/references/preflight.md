@@ -2,7 +2,7 @@
 
 Run this before delivery.
 
-In light-edit mode, only the Preservation check and Voice check can trigger changes. Run the other sections to spot errors you can name (see light-edit mode in `SKILL.md`); a "no" there is not by itself a reason to rewrite, and a text with nothing wrong goes back unchanged.
+In light-edit mode, only the Preservation check and Voice check can trigger changes. Run the other sections to spot errors you can name (see light-edit mode in `SKILL.md`); a "no" there is not by itself a reason to rewrite, and a text with nothing wrong goes back unchanged. A light edit does not need the reference files that these sections point to; step 3 in `SKILL.md` says when to read them.
 
 ## Preservation check
 

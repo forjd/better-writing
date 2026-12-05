@@ -4,10 +4,10 @@ The pattern lists in `references/` are a living catalogue, not a fixed rulebook.
 
 ## 2026-12-05, spelling and grammar fixes are light edits
 
-- `SKILL.md`: a brief that asks only to fix spelling, grammar, or typos switches to light-edit mode, and the edit fixes only that kind of error. Before this, "Fix the grammar in this button label" took the full rewrite path, which could reword the label (issue #95).
-- `SKILL.md`: light-edit mode skips `ai-writing-patterns.md` and `structures-and-phrases.md`, since a tell is not a reason to change the text there. It still scans for the near-conclusive artefacts that `SKILL.md` lists. Every other rewrite, draft, or review still reads both files (issue #73).
-- `README.md` and `CONTRIBUTING.md` say which references every use loads. They used to say the references load only when needed, which stopped being true in #66 (issue #73).
-- `evals/fixtures/ui-spelling-fix`: a dev fixture. A spelling-only brief for three UI strings must fix the two misspelt words and keep the rest, tells included (issue #95).
+- `SKILL.md`: a brief that asks only to fix spelling, grammar, or typos switches to light-edit mode. The edit fixes only errors of those kinds: it does not reword, cut filler, or remove a near-conclusive artefact, which it names in the change note instead. Before this, "Fix the grammar in this button label" took the full rewrite path, which could reword the label (issue #95).
+- `SKILL.md`: light-edit mode skips `ai-writing-patterns.md` and `structures-and-phrases.md`, since a tell is not a reason to change the text there. It still scans for the near-conclusive artefacts that `SKILL.md` lists, which now include "I hope this helps" and stray zero-width characters. A light-edit brief that also asks for a de-AI pass, or that gives a voice sample, still reads both files, and so does every other rewrite, draft, or review. The light-edit bullet in step 4 says that stance words and forms such as "in order to" are voice on a keep-my-voice brief, a rule that lived only in the skipped files (issue #73). `references/preflight.md` says that a light edit does not need the files its checks point to.
+- `README.md` and `CONTRIBUTING.md` say which references every use loads, `preflight.md` included. They used to say the references load only when needed, which stopped being true in #66 (issue #73).
+- `evals/fixtures/ui-spelling-fix`: a dev fixture. A spelling-and-grammar brief for three UI strings must fix three errors and match each corrected line exactly, so the tells and one filler phrase stay. A unit test checks that a rewrite, a cut, or a changed mark fails it (issue #95).
 
 ## 2026-11-24, short UI strings in the description
 

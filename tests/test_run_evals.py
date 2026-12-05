@@ -197,6 +197,25 @@ class CheckRewriteTest(unittest.TestCase):
                 rewrite = example.read_text(encoding="utf-8")
                 self.assertEqual(failed(checks, input_text, rewrite), [])
 
+    def test_spelling_fix_fails_any_other_change(self):
+        checks, input_text = re_.load_fixture(re_.FIXTURES_DIR / "ui-spelling-fix")
+        good = (re_.FIXTURES_DIR.parent / "examples" / "ui-spelling-fix.md"
+                ).read_text(encoding="utf-8")
+        wrong = {
+            "unchanged input": input_text,
+            "full rewrite": ("Button: Save preferences\n\n"
+                             "Tooltip: Settings sync across all your devices.\n\n"
+                             "Error: We couldn't save your changes. "
+                             "Try again in a few minutes.\n"),
+            "filler cut": good.replace("It's worth noting that settings",
+                                       "Settings"),
+            "punctuation changed": good.replace("Oops!", "Oops."),
+            "word added": good.replace("Oops! We", "Oops! Sorry, we"),
+        }
+        for name, rewrite in wrong.items():
+            with self.subTest(case=name):
+                self.assertNotEqual(failed(checks, input_text, rewrite), [])
+
 
 if __name__ == "__main__":
     unittest.main()
