@@ -1,0 +1,17 @@
+{
+  "name": "ui-spelling-fix",
+  "brief": "Fix the spelling in these three strings from our settings page.",
+  "required": [
+    "Button: Click here to save your preferences",
+    "Tooltip: Seamlessly sync your settings across every device you use",
+    "Error: Oops",
+    "We couldn't save your changes",
+    "Please try again in a few minutes"
+  ],
+  "banned": [
+    "prefrences",
+    "accross"
+  ],
+  "max_words_ratio": 1.05,
+  "min_words_ratio": 0.95
+}
