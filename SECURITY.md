@@ -10,4 +10,4 @@ Include what you found, the file or workflow involved, and steps to reproduce it
 
 ## Supported versions
 
-Only the latest release is supported. Fixes ship as a new release rather than backports.
+Better Writing is no longer maintained, so no release is supported and no fixes are planned. If an issue also affects [Blue Pencil](https://github.com/danjdewhurst/blue-pencil), the new version of this skill, report it there.

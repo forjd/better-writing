@@ -12,6 +12,13 @@ An agent skill for prose that sounds clear, specific, and human.
 
 </div>
 
+> [!IMPORTANT]
+> **Better Writing is no longer maintained. We recommend [Blue Pencil](https://github.com/danjdewhurst/blue-pencil) instead.** It is the new version of this skill, by the same author, [@danjdewhurst](https://github.com/danjdewhurst). Install it with:
+>
+> ```bash
+> npx skills add danjdewhurst/blue-pencil
+> ```
+
 ## Quick install
 
 Any agent that reads skills (Claude Code, Codex, Cursor, and others):
@@ -302,7 +309,7 @@ AI tells drift. "Delve" and "tapestry" marked 2023-era output; "it's not just X,
 - Additions, changes, and retirements are dated in [CHANGELOG.md](./CHANGELOG.md).
 - Patterns that fade from current model output get marked as legacy rather than deleted, so the skill still catches older drafts.
 - The false-positive guardrails carry the detector-bias evidence: non-native writers over-flagged across 16 detectors in 2026; dialect, teen, and informal writing over-flagged in a 2025 benchmark; autistic writers' posts flagged 25 to 50% more often by one detector in a 2026 preprint. The `plain-human`, `voice-preservation`, and `academic-hedge` evals fail if the skill over-edits clean prose. Detector evasion is explicitly a non-goal.
-- Pull requests adding newly observed tells are welcome. Bring at least one real example and a false-positive note.
+- This repo no longer takes new tells. Send them to [Blue Pencil](https://github.com/danjdewhurst/blue-pencil) instead.
 
 ## Compatibility
 
@@ -316,7 +323,7 @@ The skill lives in `skills/better-writing/`, the `skills/<name>/` layout that sk
 
 ## Releases
 
-Releases follow [semantic versioning](https://semver.org/) and are cut by [release-please](https://github.com/googleapis/release-please) from the conventional commit history. It keeps a release pull request open on `main` that collects merged commits, bumps the version in `.release-please-manifest.json`, `skills/better-writing/SKILL.md`, `skills/better-writing/agents/openai.yaml`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and the pinned clone command in this README, and drafts the notes. Merging that pull request tags `vX.Y.Z` and publishes a [GitHub Release](https://github.com/forjd/better-writing/releases). Watch the repo for releases to hear when the catalogue changes.
+Releases follow [semantic versioning](https://semver.org/) and are cut by [release-please](https://github.com/googleapis/release-please) from the conventional commit history. It keeps a release pull request open on `main` that collects merged commits, bumps the version in `.release-please-manifest.json`, `skills/better-writing/SKILL.md`, `skills/better-writing/agents/openai.yaml`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and the pinned clone command in this README, and drafts the notes. Merging that pull request tags `vX.Y.Z` and publishes a [GitHub Release](https://github.com/forjd/better-writing/releases). Better Writing is no longer maintained, so no new releases are planned. Watch [Blue Pencil](https://github.com/danjdewhurst/blue-pencil) for updates.
 
 The skill has no API, so a major version means one of these:
 

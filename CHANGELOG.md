@@ -2,6 +2,10 @@
 
 The pattern lists in `references/` are a living catalogue, not a fixed rulebook. AI writing tells drift as models change, so additions, changes, and retirements are dated here. When a tell fades from current model output, mark it as legacy in the reference rather than deleting it, so the skill still catches older drafts.
 
+## 2026-12-10, Blue Pencil replaces this skill
+
+- `README.md`: a notice at the top says that Better Writing is no longer maintained and recommends [Blue Pencil](https://github.com/danjdewhurst/blue-pencil), the new version of this skill by the same author, with its install command. `README.md`, `CONTRIBUTING.md` and `SECURITY.md` no longer invite new pull requests or promise new releases and fixes (#97).
+
 ## 2026-12-05, spelling and grammar fixes are light edits
 
 - `SKILL.md`: a brief that asks only to fix spelling, grammar, or typos switches to light-edit mode. The edit fixes only errors of those kinds: it does not reword, cut filler, or remove a near-conclusive artefact, which it names in the change note instead. Before this, "Fix the grammar in this button label" took the full rewrite path, which could reword the label (issue #95).

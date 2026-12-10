@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This file covers what to change where, how to check a change, and how to open the pull request.
+Better Writing is no longer maintained, and it does not take new pull requests. Contribute to [Blue Pencil](https://github.com/danjdewhurst/blue-pencil), the new version of this skill, instead. The rest of this file is kept as a record of how the repo worked.
 
 ## Keep the skill lean
 
@@ -10,7 +10,7 @@ Avoid bulky documentation the agent does not need. Keep examples factual, concis
 
 ## Adding a newly observed tell
 
-Pull requests adding tells are welcome. Bring at least one real example of the tell in model output and a false-positive note: where the same word or structure is fine in human writing. Date the addition in [CHANGELOG.md](./CHANGELOG.md). Changes and retirements get dated too; a pattern that fades from current model output is marked as legacy rather than deleted.
+Pull requests adding tells were welcome while the repo was maintained. They had to bring at least one real example of the tell in model output and a false-positive note: where the same word or structure is fine in human writing. Date the addition in [CHANGELOG.md](./CHANGELOG.md). Changes and retirements get dated too; a pattern that fades from current model output is marked as legacy rather than deleted.
 
 ## Checking a change
 
