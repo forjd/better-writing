@@ -12,6 +12,13 @@ An agent skill for prose that sounds clear, specific, and human.
 
 </div>
 
+> [!IMPORTANT]
+> **Better Writing is no longer maintained. We recommend [Blue Pencil](https://github.com/danjdewhurst/blue-pencil) instead.** It is the new version of this skill, by the same author, [@danjdewhurst](https://github.com/danjdewhurst). Install it with:
+>
+> ```bash
+> npx skills add danjdewhurst/blue-pencil
+> ```
+
 ## Quick install
 
 Any agent that reads skills (Claude Code, Codex, Cursor, and others):
