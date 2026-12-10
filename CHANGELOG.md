@@ -4,7 +4,7 @@ The pattern lists in `references/` are a living catalogue, not a fixed rulebook.
 
 ## 2026-12-10, Blue Pencil replaces this skill
 
-- `README.md`: a notice at the top says that Better Writing is no longer maintained and recommends [Blue Pencil](https://github.com/danjdewhurst/blue-pencil), the new version of this skill by the same author, with its install command.
+- `README.md`: a notice at the top says that Better Writing is no longer maintained and recommends [Blue Pencil](https://github.com/danjdewhurst/blue-pencil), the new version of this skill by the same author, with its install command. `README.md`, `CONTRIBUTING.md` and `SECURITY.md` no longer invite new pull requests or promise new releases and fixes (#97).
 
 ## 2026-12-05, spelling and grammar fixes are light edits
 
